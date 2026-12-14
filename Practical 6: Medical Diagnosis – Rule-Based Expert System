@@ -1,0 +1,19 @@
+fever = input("Do you have fever? ").lower()
+cough = input("Do you have cough? ").lower()
+
+# Forward Chaining
+if fever == "yes" and cough == "yes":
+    disease = "Flu"
+    print("Forward Chaining: You may have Flu")
+else:
+    disease = "Unknown"
+    print("No matching disease found")
+
+# Backward Chaining
+goal = "Flu"
+
+if goal == "Flu":
+    if fever == "yes" and cough == "yes":
+        print("Backward Chaining: Flu confirmed by rules")
+    else:
+        print("Flu rule not satisfied")
