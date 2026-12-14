@@ -1,0 +1,53 @@
+def minimax(board, player):
+    if "O" in board:
+        return 1
+    if "X" in board:
+        return -1
+    if " " not in board:
+        return 0
+
+    scores = []
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = player
+
+            next_player = "X" if player == "O" else "O"
+            scores.append(minimax(board, next_player))
+
+            board[i] = " "
+
+    return max(scores) if player == "O" else min(scores)
+
+
+board = [" "] * 9
+
+while " " in board:
+    print(board)
+    move = int(input("Enter position (0-8): "))
+
+    if move not in range(9) or board[move] != " ":
+        print("Invalid move!")
+        continue
+
+    board[move] = "X"
+
+    if " " not in board:
+        break
+
+    best = -999
+    best_move = 0
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = "O"
+            score = minimax(board, "X")
+            board[i] = " "
+
+            if score > best:
+                best = score
+                best_move = i
+
+    board[best_move] = "O"
+
+print("Final Board:", board)
