@@ -1,0 +1,23 @@
+import random
+
+cities = [0, 1, 2, 3, 4]
+
+def distance(route):
+    return sum(abs(route[i] - route[i+1])
+               for i in range(len(route)-1))
+
+beam = [cities[:]]
+
+for i in range(10):
+    new_routes = []
+
+    for route in beam:
+        for j in range(1, len(route)):
+            r = route[:]
+            r[0], r[j] = r[j], r[0]
+            new_routes.append(r)
+
+    beam = sorted(new_routes, key=distance)[:2]
+
+print("Best Route:", beam[0])
+print("Distance:", distance(beam[0]))
