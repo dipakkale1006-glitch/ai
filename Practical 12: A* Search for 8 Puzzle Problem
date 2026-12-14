@@ -1,0 +1,33 @@
+import heapq
+
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+def heuristic(state):
+    return sum(abs(i//3-(v-1)//3) + abs(i%3-(v-1)%3)
+               for i, v in enumerate(state) if v != 0)
+
+queue = [(heuristic(start), 0, start)]
+visited = set()
+
+while queue:
+    f, g, state = heapq.heappop(queue)
+
+    if state == goal:
+        print("Goal Reached!")
+        break
+
+    if state in visited:
+        continue
+
+    visited.add(state)
+    z = state.index(0)
+
+    for nz in [z-3, z+3, z-1, z+1]:
+        if 0 <= nz < 9 and not (abs(nz-z) == 1 and nz//3 != z//3):
+            new = list(state)
+            new[z], new[nz] = new[nz], new[z]
+            new = tuple(new)
+
+            if new not in visited:
+                heapq.heappush(queue, (g+1+heuristic(new), g+1, new))
