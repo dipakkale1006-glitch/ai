@@ -1,0 +1,12 @@
+genre = input("Enter your favourite genre: ").lower()
+
+if genre == "action":
+    print("Recommended Movie: Avengers")
+elif genre == "comedy":
+    print("Recommended Movie: 3 Idiots")
+elif genre == "romance":
+    print("Recommended Movie: Titanic")
+elif genre == "horror":
+    print("Recommended Movie: The Conjuring")
+else:
+    print("No recommendation available")
