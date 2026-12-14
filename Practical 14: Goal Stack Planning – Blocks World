@@ -1,0 +1,17 @@
+blocks = {
+    'A': 'Table',
+    'B': 'Table',
+    'C': 'Table'
+}
+
+print("Initial State:", blocks)
+
+# Goal: A on B, B on C, C on Table
+
+print("Moving B on C")
+blocks['B'] = 'C'
+
+print("Moving A on B")
+blocks['A'] = 'B'
+
+print("Final State:", blocks)
